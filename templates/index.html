@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Downloader Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center font-sans px-4">
+
+    <div class="max-w-2xl w-full bg-slate-800 p-8 rounded-2xl shadow-2xl border border-slate-700">
+        <h1 class="text-4xl font-extrabold text-center mb-2 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+            Reel Downloader
+        </h1>
+        <p class="text-slate-400 text-center mb-8">Paste the Instagram Reel link below to save it in HD</p>
+
+        <div class="space-y-4">
+            <input type="text" id="reelUrl" placeholder="https://www.instagram.com/reels/..." 
+                   class="w-full p-4 rounded-xl bg-slate-900 border border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-lg">
+            
+            <button onclick="getLink()" id="mainBtn" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-bold text-xl transition-all shadow-lg active:scale-95">
+                Generate Download Link
+            </button>
+        </div>
+
+        <div id="result" class="mt-8 pt-8 border-t border-slate-700 hidden animate-fade-in">
+            <div class="flex flex-col items-center">
+                <p id="videoTitle" class="text-center font-medium mb-4 text-slate-200"></p>
+                <a id="downloadLink" href="#" target="_blank" 
+                   class="bg-green-600 hover:bg-green-700 px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2">
+                    <span>Download MP4</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function getLink() {
+            const urlInput = document.getElementById('reelUrl').value;
+            const btn = document.getElementById('mainBtn');
+            const resultDiv = document.getElementById('result');
+
+            if (!urlInput) {
+                alert("Please paste a URL first!");
+                return;
+            }
+
+            // Change button state
+            btn.innerText = "Searching...";
+            btn.disabled = true;
+
+            try {
+                const response = await fetch('/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: urlInput })
+                });
+
+                const data = await response.json();
+
+                if (data.download_url) {
+                    document.getElementById('videoTitle').innerText = data.title;
+                    document.getElementById('downloadLink').href = data.download_url;
+                    resultDiv.classList.remove('hidden');
+                } else {
+                    alert("Error: " + data.error);
+                }
+            } catch (err) {
+                alert("Something went wrong. Make sure your Flask server is running.");
+            } finally {
+                btn.innerText = "Generate Download Link";
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
