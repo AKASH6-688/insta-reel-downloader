@@ -3,106 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ReelsDrop - High-Speed Instagram Downloader</title>
+    <title>ReelsDrop - Premium Instagram Downloader</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .active-tab { background: white; color: #4f46e5; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans">
 
     <nav class="bg-white shadow-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="text-3xl font-black text-indigo-600 flex items-center gap-2 tracking-tighter">
+            <div class="text-3xl font-black text-indigo-600 flex items-center gap-2">
                 <i class="fa-solid fa-droplet"></i> REELSDROP
             </div>
-            <div class="hidden md:flex gap-8 font-bold text-slate-600 uppercase text-xs tracking-widest">
-                <a href="#" class="hover:text-indigo-600 transition-colors">Reels</a>
-                <a href="#" class="hover:text-indigo-600 transition-colors">Video</a>
-                <a href="https://github.com/AKASH6-688" target="_blank" class="bg-indigo-600 text-white px-4 py-2 rounded-full hover:bg-indigo-700 transition-all">Github</a>
-            </div>
+            <a href="https://github.com/AKASH6-688" target="_blank" class="bg-indigo-600 text-white px-5 py-2 rounded-full font-bold hover:bg-indigo-700 transition-all">Github</a>
         </div>
     </nav>
 
-    <section class="bg-indigo-600 py-24 px-4 text-center text-white relative">
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-6">ReelsDrop</h1>
-        <p class="text-xl opacity-90 mb-10 max-w-2xl mx-auto">The premium way to save Instagram media in original quality instantly.</p>
+    <section class="bg-indigo-600 py-20 px-4 text-center text-white">
+        <h1 class="text-5xl font-black mb-4">ReelsDrop</h1>
+        <p class="text-xl opacity-90 mb-10">High-speed media extraction for Instagram.</p>
         
         <div class="max-w-3xl mx-auto bg-white p-2 rounded-2xl flex flex-col md:flex-row items-center shadow-2xl">
-            <input type="text" id="reelUrl" placeholder="Paste Instagram link here..." 
-                   class="flex-1 bg-transparent border-none outline-none px-6 py-4 text-slate-900 text-lg w-full">
-            <button onclick="getLink()" id="mainBtn" 
-                    class="bg-indigo-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all w-full md:w-auto flex items-center justify-center gap-3">
-                <div id="spinner" class="hidden w-5 h-5 border-2 border-indigo-200 border-t-white rounded-full animate-spin"></div>
+            <input type="text" id="reelUrl" placeholder="Paste link here..." class="flex-1 bg-transparent px-6 py-4 text-slate-900 text-lg w-full outline-none">
+            <button onclick="getLink()" id="mainBtn" class="bg-indigo-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all w-full md:w-auto flex items-center justify-center gap-3">
+                <div id="spinner" class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                 <span id="btnText">Download Now</span>
             </button>
         </div>
     </section>
 
-    <div id="result" class="hidden max-w-4xl mx-auto my-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
-        <div class="flex flex-col md:flex-row">
-            <div class="md:w-1/2 bg-slate-100 relative min-h-[300px]">
-                <img id="videoThumb" src="" alt="Thumbnail" class="w-full h-full object-cover">
-                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6">
-                    <p id="videoTitle" class="text-white font-bold text-lg leading-tight"></p>
-                </div>
+    <div id="result" class="hidden max-w-5xl mx-auto my-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+        <div class="flex flex-col lg:flex-row">
+            <div class="lg:w-1/3 bg-slate-900 flex items-center justify-center p-4">
+                <img id="videoThumb" src="" class="rounded-xl shadow-lg w-full object-cover">
             </div>
 
-            <div class="md:w-1/2 p-8">
-                <h3 class="text-xl font-black mb-6 flex items-center gap-2">
-                    <i class="fa-solid fa-list-ul text-indigo-600"></i> AVAILABLE QUALITIES
-                </h3>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left">
-                        <thead>
-                            <tr class="text-slate-400 text-xs uppercase tracking-widest border-b">
-                                <th class="pb-3">Quality</th>
-                                <th class="pb-3 text-center">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="formatTableBody">
-                            </tbody>
-                    </table>
+            <div class="lg:w-2/3 p-8">
+                <p id="videoTitle" class="text-xl font-bold mb-6 text-slate-700"></p>
+                
+                <div class="flex border-b mb-6 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="showTab('video')" class="tab-btn active-tab flex-1 py-3 font-black text-sm uppercase rounded-lg transition-all" id="tab-video-btn">Video</button>
+                    <button onclick="showTab('audio')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg transition-all text-slate-500" id="tab-audio-btn">Audio</button>
+                    <button onclick="showTab('cover')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg transition-all text-slate-500" id="tab-cover-btn">Cover</button>
+                </div>
+
+                <div id="video-content" class="tab-content">
+                    <table class="w-full text-left"><tbody id="videoTable"></tbody></table>
+                </div>
+                <div id="audio-content" class="tab-content hidden">
+                    <table class="w-full text-left"><tbody id="audioTable"></tbody></table>
+                </div>
+                <div id="cover-content" class="tab-content hidden text-center py-10">
+                    <a id="coverDownload" href="#" download="cover.jpg" target="_blank" class="bg-indigo-600 text-white px-10 py-4 rounded-2xl font-black text-lg shadow-lg">DOWNLOAD COVER JPG</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <section class="max-w-6xl mx-auto py-24 px-4 grid md:grid-cols-3 gap-12 text-center">
-        <div>
-            <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-bolt-lightning"></i></div>
-            <h3 class="text-xl font-bold mb-3">Ultra Fast</h3>
-            <p class="text-slate-500">Rapid link generation and processing.</p>
-        </div>
-        <div>
-            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-gem"></i></div>
-            <h3 class="text-xl font-bold mb-3">HD Quality</h3>
-            <p class="text-slate-500">Always get the highest resolution available.</p>
-        </div>
-        <div>
-            <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-lock"></i></div>
-            <h3 class="text-xl font-bold mb-3">Safe to Use</h3>
-            <p class="text-slate-500">No account required, 100% anonymous.</p>
-        </div>
-    </section>
-
-    <footer class="bg-white py-12 text-center border-t border-slate-200">
-        <div class="text-2xl font-black text-indigo-600 mb-4 tracking-tighter">REELSDROP</div>
-        <p class="text-slate-600 font-medium">Developed by <span class="text-indigo-600">Muhammad Asdaq Akash</span></p>
-        <p class="text-slate-400 text-xs mt-4 italic">© 2025 ReelsDrop. For Educational Purposes.</p>
+    <footer class="py-12 text-center border-t text-slate-400">
+        <p>© 2025 ReelsDrop by Muhammad Asdaq Akash</p>
     </footer>
 
     <script>
+        function showTab(type) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active-tab'); b.classList.add('text-slate-500'); });
+            document.getElementById(type + '-content').classList.remove('hidden');
+            document.getElementById('tab-' + type + '-btn').classList.add('active-tab');
+            document.getElementById('tab-' + type + '-btn').classList.remove('text-slate-500');
+        }
+
         async function getLink() {
             const urlInput = document.getElementById('reelUrl').value;
             const btn = document.getElementById('mainBtn');
-            const btnText = document.getElementById('btnText');
             const spinner = document.getElementById('spinner');
             const resultDiv = document.getElementById('result');
-            const tableBody = document.getElementById('formatTableBody');
 
             if (!urlInput) return alert("Paste a link first!");
-
             spinner.classList.remove('hidden');
-            btnText.innerText = "Analyzing...";
             btn.disabled = true;
 
             try {
@@ -114,39 +94,27 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    // Update UI
                     document.getElementById('videoThumb').src = data.thumbnail;
                     document.getElementById('videoTitle').innerText = data.title;
-                    
-                    const fileName = data.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+                    document.getElementById('coverDownload').href = data.cover;
 
-                    tableBody.innerHTML = "";
-                    data.formats.forEach(f => {
-                        const row = `
-                            <tr class="border-b hover:bg-slate-50 transition-colors">
-                                <td class="py-4 font-bold text-slate-700">${f.quality} (${f.ext.toUpperCase()})</td>
-                                <td class="py-4 text-center">
-                                    <a href="${f.url}" download="${fileName}.${f.ext}" target="_blank"
-                                       class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold text-sm inline-flex items-center gap-2">
-                                        <i class="fa-solid fa-download"></i> SAVE
-                                    </a>
-                                </td>
-                            </tr>`;
-                        tableBody.innerHTML += row;
-                    });
+                    // Build tables dynamically
+                    document.getElementById('videoTable').innerHTML = data.video.map(f => `
+                        <tr class="border-b"><td class="py-4 font-bold">${f.quality} (${f.ext})</td>
+                        <td class="text-right py-4"><a href="${f.url}" download class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>
+                    `).join('');
+
+                    document.getElementById('audioTable').innerHTML = data.audio.map(f => `
+                        <tr class="border-b"><td class="py-4 font-bold">${f.quality}kbps (MP3)</td>
+                        <td class="text-right py-4"><a href="${f.url}" download class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>
+                    `).join('');
 
                     resultDiv.classList.remove('hidden');
                     resultDiv.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                    alert("Error: " + data.error);
-                }
-            } catch (err) {
-                alert("Connection failed.");
-            } finally {
-                spinner.classList.add('hidden');
-                btnText.innerText = "Download Now";
-                btn.disabled = false;
-            }
+                    showTab('video');
+                } else { alert("Error: " + data.error); }
+            } catch (err) { alert("System error."); }
+            finally { spinner.classList.add('hidden'); btn.disabled = false; }
         }
     </script>
 </body>
