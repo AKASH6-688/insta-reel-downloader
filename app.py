@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request, jsonify
-from downloader import get_reel_link
+from downloader import get_reel_link  # Important: This connects your two files!
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='static')
 
 # This route serves your homepage
 @app.route('/')
@@ -17,6 +17,11 @@ def download():
     if not video_url:
         return jsonify({"success": False, "error": "Please provide a valid URL"}), 400
 
-    # This calls the new function in downloader.py
+    # This calls the improved function in downloader.py
+    # It now returns Video, Audio, and Cover data
     result = get_reel_link(video_url)
     return jsonify(result)
+
+# For local testing
+if __name__ == '__main__':
+    app.run(debug=True)
