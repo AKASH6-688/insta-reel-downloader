@@ -8,34 +8,41 @@ app = Flask(__name__, static_folder='static')
 def index():
     return render_template('index.html')
 
-# NEW: Proxy route to fix broken thumbnails
+# Improved Proxy to handle thumbnail loading without crashing
 @app.route('/proxy_image')
 def proxy_image():
     url = request.args.get('url')
     if not url:
         return "Missing URL", 400
     try:
-        # Fetches the image on behalf of the user to bypass hotlink blocks
-        resp = requests.get(url, stream=True, timeout=10)
-        return Response(resp.content, content_type=resp.headers['content-type'])
+        # Mimic a browser to prevent Instagram from blocking the proxy request
+        headers = {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36'
+        }
+        resp = requests.get(url, headers=headers, stream=True, timeout=10)
+        return Response(resp.content, content_type=resp.headers.get('content-type', 'image/jpeg'))
     except Exception as e:
         return str(e), 500
 
 @app.route('/download', methods=['POST'])
 def download():
-    data = request.json
-    video_url = data.get('url')
-    if not video_url:
-        return jsonify({"success": False, "error": "URL missing"}), 400
-    
-    result = get_reel_link(video_url)
-    
-    # Update the thumbnail URL to use our new proxy route
-    if result.get('success') and result.get('thumbnail'):
-        original_thumb = result['thumbnail']
-        result['thumbnail'] = f"/proxy_image?url={original_thumb}"
+    try:
+        data = request.json
+        video_url = data.get('url')
+        if not video_url:
+            return jsonify({"success": False, "error": "URL missing"}), 400
         
-    return jsonify(result)
+        result = get_reel_link(video_url)
+        
+        # If extraction is successful, wrap the thumbnail in our proxy
+        if result.get('success') and result.get('thumbnail'):
+            original_thumb = result['thumbnail']
+            result['thumbnail'] = f"/proxy_image?url={original_thumb}"
+            
+        return jsonify(result)
+    except Exception as e:
+        # Catching errors here prevents the whole serverless function from crashing
+        return jsonify({"success": False, "error": f"Server Error: {str(e)}"}), 500
 
 if __name__ == '__main__':
     app.run(debug=True)

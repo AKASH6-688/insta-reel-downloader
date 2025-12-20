@@ -3,24 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Download Instagram Reels, Videos, and Audio in HD for free with ReelsDrop. No login required and watermark-free.">
     <title>ReelsDrop - High-Speed Instagram Downloader</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        .active-tab { background: white; color: #4f46e5; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+        .active-tab { background: white !important; color: #4f46e5 !important; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
         details summary::-webkit-details-marker { display:none; }
-        .disabled-btn { background-color: #94a3b8 !important; cursor: not-allowed !important; }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="bg-slate-50 text-slate-800">
 
-    <nav class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <div class="text-3xl font-black text-indigo-600 flex items-center gap-2">
-                <i class="fa-solid fa-droplet animate-pulse"></i> REELSDROP
-            </div>
-            <div class="hidden md:flex gap-6 font-bold text-slate-600 text-sm uppercase">
+    <nav class="bg-white shadow-sm sticky top-0 z-50 p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-3xl font-black text-indigo-600">REELSDROP</div>
+            <div class="hidden md:flex gap-6 font-bold text-slate-600 uppercase text-sm">
                 <a href="#how-to" class="hover:text-indigo-600">How to Use</a>
                 <a href="#features" class="hover:text-indigo-600">Features</a>
                 <a href="#faq" class="hover:text-indigo-600">FAQ</a>
@@ -28,92 +24,76 @@
         </div>
     </nav>
 
-    <section class="bg-gradient-to-br from-indigo-600 to-purple-700 py-24 px-4 text-center text-white">
-        <h1 class="text-5xl md:text-6xl font-black mb-6">Instagram Video Downloader</h1>
-        <p class="text-xl opacity-90 mb-10 max-w-2xl mx-auto">Download Instagram Videos, Reels, and Photos in HD for free.</p>
-        <div class="max-w-3xl mx-auto bg-white p-2 rounded-2xl flex flex-col md:flex-row items-center shadow-2xl">
-            <input type="text" id="reelUrl" placeholder="Just paste a video link..." class="flex-1 bg-transparent border-none outline-none px-6 py-4 text-slate-900 text-lg w-full">
-            <button onclick="getLink()" id="mainBtn" class="bg-indigo-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all w-full md:w-auto flex items-center justify-center gap-3">
-                <div id="spinner" class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                <span id="btnText"><i class="fa-solid fa-bolt"></i> Download</span>
-            </button>
+    <section class="bg-indigo-600 py-20 px-4 text-center text-white">
+        <h1 class="text-5xl font-black mb-4">Instagram Video Downloader</h1>
+        <p class="mb-8 opacity-90">Download Reels and Videos in HD for free.</p>
+        <div class="max-w-3xl mx-auto bg-white p-2 rounded-2xl flex flex-col md:flex-row shadow-2xl">
+            <input type="text" id="reelUrl" placeholder="Paste link here..." class="flex-1 px-6 py-4 text-slate-900 outline-none rounded-xl">
+            <button onclick="getLink()" id="mainBtn" class="bg-indigo-600 px-8 py-4 rounded-xl font-bold">Download Now</button>
         </div>
     </section>
 
-    <div id="result" class="hidden max-w-5xl mx-auto my-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+    <div id="result" class="hidden max-w-5xl mx-auto my-12 bg-white rounded-3xl shadow-xl overflow-hidden border">
         <div class="flex flex-col lg:flex-row">
             <div class="lg:w-1/3 bg-slate-900 flex items-center justify-center p-4">
-                <img id="videoThumb" src="" class="rounded-xl shadow-lg w-full object-cover">
+                <img id="videoThumb" src="" class="rounded-xl w-full object-cover shadow-lg">
             </div>
             <div class="lg:w-2/3 p-8">
-                <p id="videoTitle" class="text-xl font-bold mb-6 text-slate-700"></p>
-                <div class="flex border-b mb-6 bg-slate-100 p-1 rounded-xl">
-                    <button onclick="showTab('video')" class="tab-btn active-tab flex-1 py-3 font-black text-sm uppercase rounded-lg" id="tab-video-btn">Video</button>
-                    <button onclick="showTab('audio')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg text-slate-500" id="tab-audio-btn">Audio</button>
-                    <button onclick="showTab('cover')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg text-slate-500" id="tab-cover-btn">Cover</button>
+                <h3 id="videoTitle" class="text-xl font-bold mb-6"></h3>
+                <div class="flex bg-slate-100 p-1 rounded-xl mb-6">
+                    <button onclick="showTab('video')" id="tab-video-btn" class="tab-btn active-tab flex-1 py-3 font-bold rounded-lg">VIDEO</button>
+                    <button onclick="showTab('audio')" id="tab-audio-btn" class="tab-btn flex-1 py-3 font-bold rounded-lg text-slate-500">AUDIO</button>
+                    <button onclick="showTab('cover')" id="tab-cover-btn" class="tab-btn flex-1 py-3 font-bold rounded-lg text-slate-500">COVER</button>
                 </div>
-                <div id="video-content" class="tab-content"><table class="w-full text-left"><tbody id="videoTable"></tbody></table></div>
-                <div id="audio-content" class="tab-content hidden"><table class="w-full text-left"><tbody id="audioTable"></tbody></table></div>
-                <div id="cover-content" class="tab-content hidden text-center py-10">
-                    <a id="coverDownload" href="#" download="cover.jpg" target="_blank" class="bg-indigo-600 text-white px-12 py-4 rounded-2xl font-black text-lg shadow-lg">SAVE COVER JPG</a>
+                <div id="video-content" class="tab-content"><table class="w-full"><tbody id="videoTable"></tbody></table></div>
+                <div id="audio-content" class="tab-content hidden"><table class="w-full"><tbody id="audioTable"></tbody></table></div>
+                <div id="cover-content" class="tab-content hidden text-center py-8">
+                    <a id="coverDownload" href="#" download class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-bold">SAVE COVER</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <section id="features" class="bg-white py-20 border-t border-slate-100">
-        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-12 text-center">
-            <div>
-                <div class="text-6xl mb-6 text-blue-500"><i class="fa-solid fa-film"></i></div>
-                <h3 class="text-xl font-black mb-2 uppercase tracking-tight">HD Video Downloader</h3>
-                <p class="text-slate-500 text-sm">Download original MP4 files from Reels and IGTV without any watermark.</p>
+    <section id="how-to" class="max-w-6xl mx-auto py-20 px-4">
+        <h2 class="text-3xl font-black text-center mb-12">How to Download Instagram Videos Online?</h2>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div class="bg-white p-6 rounded-2xl border shadow-sm">
+                <div class="w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">1</div>
+                <p class="text-sm italic">"First tap the share button in the upper right corner, then tap 'Copy link'"</p>
+                <img src="/static/step1.png" class="mt-4 h-32 mx-auto object-contain">
             </div>
-            <div>
-                <div class="text-6xl mb-6 text-pink-500"><i class="fa-solid fa-images"></i></div>
-                <h3 class="text-xl font-black mb-2 uppercase tracking-tight">Photo Exporter</h3>
-                <p class="text-slate-500 text-sm">Save high-resolution images and carousels directly to your local gallery.</p>
+            <div class="bg-white p-6 rounded-2xl border shadow-sm">
+                <div class="w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">2</div>
+                <p class="text-sm italic">"Then copy the link and paste it in our input box"</p>
+                <img src="/static/step2.png" class="mt-4 h-32 mx-auto object-contain">
             </div>
-            <div>
-                <div class="text-6xl mb-6 text-indigo-500"><i class="fa-solid fa-music"></i></div>
-                <h3 class="text-xl font-black mb-2 uppercase tracking-tight">Audio MP3 Extractor</h3>
-                <p class="text-slate-500 text-sm">Easily extract and download trending music and voice-overs as high-quality MP3s.</p>
+            <div class="bg-white p-6 rounded-2xl border shadow-sm">
+                <div class="w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold mx-auto mb-4">3</div>
+                <p class="text-sm italic">"Finally click the Download button to save your video"</p>
+                <img src="/static/step3.png" class="mt-4 h-32 mx-auto object-contain">
             </div>
         </div>
     </section>
 
-    <section id="faq" class="max-w-4xl mx-auto py-20 px-4 border-t border-slate-100">
-        <h2 class="text-4xl font-black text-center mb-12 text-slate-900">Frequently Asked Questions</h2>
-        <div class="space-y-4">
-            <details class="group bg-white rounded-2xl shadow-sm border border-slate-100">
-                <summary class="flex justify-between items-center p-6 cursor-pointer font-bold list-none">
-                    What is ReelsDrop?
-                    <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
-                </summary>
-                <div class="px-6 pb-6 text-slate-500 text-sm">ReelsDrop is a free online tool to download Instagram Reels, Videos, and Photos in HD.</div>
-            </details>
-            <details class="group bg-white rounded-2xl shadow-sm border border-slate-100">
-                <summary class="flex justify-between items-center p-6 cursor-pointer font-bold list-none">
-                    Is it free and watermark-free?
-                    <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
-                </summary>
-                <div class="px-6 pb-6 text-slate-500 text-sm">Yes, all downloads are 100% free and do not have any watermarks.</div>
-            </details>
-            <details class="group bg-white rounded-2xl shadow-sm border border-slate-100">
-                <summary class="flex justify-between items-center p-6 cursor-pointer font-bold list-none">
-                    How many videos can I download?
-                    <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
-                </summary>
-                <div class="px-6 pb-6 text-slate-500 text-sm">There is no limit! You can download as many Reels as you want.</div>
-            </details>
-            <details class="group bg-white rounded-2xl shadow-sm border border-slate-100">
-                <summary class="flex justify-between items-center p-6 cursor-pointer font-bold list-none">
-                    Do I need an account?
-                    <i class="fa-solid fa-chevron-down group-open:rotate-180 transition-transform"></i>
-                </summary>
-                <div class="px-6 pb-6 text-slate-500 text-sm">No login or account creation is required to use ReelsDrop.</div>
-            </details>
+    <section id="features" class="bg-white py-20 border-y">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-12 text-center">
+            <div><i class="fa-solid fa-film text-5xl text-blue-500 mb-4"></i><h3 class="font-bold mb-2">IG Video Downloader</h3><p class="text-sm text-slate-500">Download high quality MP4 videos without watermarks.</p></div>
+            <div><i class="fa-solid fa-camera text-5xl text-pink-500 mb-4"></i><h3 class="font-bold mb-2">Photo Downloader</h3><p class="text-sm text-slate-500">Save images and carousels directly to your device.</p></div>
+            <div><i class="fa-solid fa-bolt text-5xl text-indigo-500 mb-4"></i><h3 class="font-bold mb-2">Fast Extraction</h3><p class="text-sm text-slate-500">High-speed processing for Reels and IGTV content.</p></div>
         </div>
     </section>
+
+    <section id="faq" class="max-w-4xl mx-auto py-20 px-4">
+        <h2 class="text-3xl font-black text-center mb-12">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+            <details class="bg-white border p-4 rounded-xl"><summary class="font-bold cursor-pointer">What is an Instagram Video Downloader?</summary><p class="mt-2 text-slate-500 text-sm">A free tool to save Instagram content without watermarks or logging in.</p></details>
+            <details class="bg-white border p-4 rounded-xl"><summary class="font-bold cursor-pointer">How to use on iPhone?</summary><p class="mt-2 text-slate-500 text-sm">Use Safari, paste the link, and confirm the download in the browser manager.</p></details>
+            <details class="bg-white border p-4 rounded-xl"><summary class="font-bold cursor-pointer">Reels without watermarks?</summary><p class="mt-2 text-slate-500 text-sm">Yes, we extract the original high-quality file directly from servers.</p></details>
+            <details class="bg-white border p-4 rounded-xl"><summary class="font-bold cursor-pointer">Is ReelsDrop safe?</summary><p class="mt-2 text-slate-500 text-sm">Yes, we don't ask for credentials. All processing happens anonymously.</p></details>
+        </div>
+    </section>
+
+    <footer class="p-8 text-center text-slate-400 text-sm">© 2025 ReelsDrop by Muhammad Asdaq Akash</footer>
 
     <script>
         function showTab(type) {
@@ -121,39 +101,41 @@
             document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active-tab'); b.classList.add('text-slate-500'); });
             document.getElementById(type + '-content').classList.remove('hidden');
             document.getElementById('tab-' + type + '-btn').classList.add('active-tab');
-            document.getElementById('tab-' + type + '-btn').classList.remove('text-slate-500');
         }
 
         async function getLink() {
             const urlInput = document.getElementById('reelUrl').value;
-            const btn = document.getElementById('mainBtn');
-            const spinner = document.getElementById('spinner');
-            if (!urlInput) return alert("Paste a link first!");
-            spinner.classList.remove('hidden');
-            btn.disabled = true;
-
+            if (!urlInput) return alert("Please paste a link!");
+            
+            document.getElementById('mainBtn').innerText = "Analyzing...";
+            
             try {
                 const response = await fetch('/download', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url: urlInput })
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({url: urlInput})
                 });
                 const data = await response.json();
+                
                 if (data.success) {
                     document.getElementById('videoThumb').src = data.thumbnail;
                     document.getElementById('videoTitle').innerText = data.title;
                     document.getElementById('coverDownload').href = data.thumbnail;
                     
                     const fileName = data.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-                    document.getElementById('videoTable').innerHTML = data.video.map(f => `<tr class="border-b"><td class="py-4 font-bold text-slate-600">${f.quality} (${f.ext})</td><td class="text-right py-4"><a href="${f.url}" download="${fileName}.${f.ext}" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>`).join('');
-                    document.getElementById('audioTable').innerHTML = data.audio.map(f => `<tr class="border-b"><td class="py-4 font-bold text-slate-600">${f.quality}kbps (MP3)</td><td class="text-right py-4"><a href="${f.url}" download="${fileName}.mp3" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>`).join('');
+                    document.getElementById('videoTable').innerHTML = data.video.map(f => `
+                        <tr class="border-b"><td class="py-4 font-bold">${f.quality}</td>
+                        <td class="text-right py-4"><a href="${f.url}" download="${fileName}.mp4" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>`).join('');
+                    
+                    document.getElementById('audioTable').innerHTML = data.audio.map(f => `
+                        <tr class="border-b"><td class="py-4 font-bold">${f.quality}kbps</td>
+                        <td class="text-right py-4"><a href="${f.url}" download="${fileName}.mp3" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>`).join('');
                     
                     document.getElementById('result').classList.remove('hidden');
-                    document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
-                    showTab('video');
+                    document.getElementById('result').scrollIntoView({behavior: 'smooth'});
                 } else { alert("Error: " + data.error); }
-            } catch (err) { alert("System error."); }
-            finally { spinner.classList.add('hidden'); btn.disabled = false; }
+            } catch (err) { alert("Server crashed. Check your Vercel logs."); }
+            finally { document.getElementById('mainBtn').innerText = "Download Now"; }
         }
     </script>
 </body>
