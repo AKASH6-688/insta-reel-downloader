@@ -11,18 +11,12 @@ def index():
 # This route handles the actual download request
 @app.route('/download', methods=['POST'])
 def download():
-    # Get the URL the user pasted into the input box
     data = request.json
     video_url = data.get('url')
     
     if not video_url:
-        return jsonify({"error": "Please provide a valid URL"}), 400
+        return jsonify({"success": False, "error": "Please provide a valid URL"}), 400
 
-    # Call your "Brain" script to get the link
+    # This calls the new function in downloader.py
     result = get_reel_link(video_url)
-    
     return jsonify(result)
-
-if __name__ == '__main__':
-    # Run the app locally on port 5000
-    app.run(debug=True)

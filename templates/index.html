@@ -17,18 +17,13 @@
             <div class="hidden md:flex gap-8 font-bold text-slate-600 uppercase text-xs tracking-widest">
                 <a href="#" class="hover:text-indigo-600 transition-colors">Reels</a>
                 <a href="#" class="hover:text-indigo-600 transition-colors">Video</a>
-                <a href="#" class="hover:text-indigo-600 transition-colors">Photo</a>
                 <a href="https://github.com/AKASH6-688" target="_blank" class="bg-indigo-600 text-white px-4 py-2 rounded-full hover:bg-indigo-700 transition-all">Github</a>
             </div>
         </div>
     </nav>
 
-    <section class="bg-indigo-600 py-24 px-4 text-center text-white relative overflow-hidden">
-        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-            <svg width="100%" height="100%"><pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="white"/></pattern><rect width="100%" height="100%" fill="url(#pattern)"/></svg>
-        </div>
-
-        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">ReelsDrop</h1>
+    <section class="bg-indigo-600 py-24 px-4 text-center text-white relative">
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6">ReelsDrop</h1>
         <p class="text-xl opacity-90 mb-10 max-w-2xl mx-auto">The premium way to save Instagram media in original quality instantly.</p>
         
         <div class="max-w-3xl mx-auto bg-white p-2 rounded-2xl flex flex-col md:flex-row items-center shadow-2xl">
@@ -42,50 +37,57 @@
         </div>
     </section>
 
-    <div id="result" class="hidden max-w-2xl mx-auto my-12 bg-white p-8 rounded-3xl shadow-xl border-t-8 border-indigo-600 text-center animate-bounce-in">
-        <div class="text-indigo-600 text-5xl mb-4"><i class="fa-solid fa-circle-check"></i></div>
-        <h2 class="text-2xl font-bold mb-2">Video Found!</h2>
-        <p id="videoTitle" class="text-slate-500 mb-6 px-4 truncate"></p>
-        <a id="downloadLink" href="#" target="_blank" 
-           class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white px-12 py-4 rounded-2xl font-black text-lg transition-transform active:scale-95 shadow-lg">
-            <i class="fa-solid fa-file-arrow-down"></i> SAVE TO DEVICE
-        </a>
+    <div id="result" class="hidden max-w-4xl mx-auto my-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+        <div class="flex flex-col md:flex-row">
+            <div class="md:w-1/2 bg-slate-100 relative min-h-[300px]">
+                <img id="videoThumb" src="" alt="Thumbnail" class="w-full h-full object-cover">
+                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 p-6">
+                    <p id="videoTitle" class="text-white font-bold text-lg leading-tight"></p>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 p-8">
+                <h3 class="text-xl font-black mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-list-ul text-indigo-600"></i> AVAILABLE QUALITIES
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-slate-400 text-xs uppercase tracking-widest border-b">
+                                <th class="pb-3">Quality</th>
+                                <th class="pb-3 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="formatTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <section class="max-w-6xl mx-auto py-24 px-4">
-        <div class="grid md:grid-cols-3 gap-12 text-center">
-            <div>
-                <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
-                    <i class="fa-solid fa-bolt-lightning"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3">Ultra Fast</h3>
-                <p class="text-slate-500 leading-relaxed">Proprietary processing engine for immediate link generation.</p>
-            </div>
-            <div>
-                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
-                    <i class="fa-solid fa-gem"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3">HD Quality</h3>
-                <p class="text-slate-500 leading-relaxed">Download content in the highest possible resolution available.</p>
-            </div>
-            <div>
-                <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-3">Safe to Use</h3>
-                <p class="text-slate-500 leading-relaxed">No account login required. Anonymous and secure downloads.</p>
-            </div>
+    <section class="max-w-6xl mx-auto py-24 px-4 grid md:grid-cols-3 gap-12 text-center">
+        <div>
+            <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h3 class="text-xl font-bold mb-3">Ultra Fast</h3>
+            <p class="text-slate-500">Rapid link generation and processing.</p>
+        </div>
+        <div>
+            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-gem"></i></div>
+            <h3 class="text-xl font-bold mb-3">HD Quality</h3>
+            <p class="text-slate-500">Always get the highest resolution available.</p>
+        </div>
+        <div>
+            <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-lock"></i></div>
+            <h3 class="text-xl font-bold mb-3">Safe to Use</h3>
+            <p class="text-slate-500">No account required, 100% anonymous.</p>
         </div>
     </section>
 
     <footer class="bg-white py-12 text-center border-t border-slate-200">
         <div class="text-2xl font-black text-indigo-600 mb-4 tracking-tighter">REELSDROP</div>
         <p class="text-slate-600 font-medium">Developed by <span class="text-indigo-600">Muhammad Asdaq Akash</span></p>
-        <div class="flex justify-center gap-6 mt-6 text-slate-400 text-xl">
-            <a href="https://github.com/AKASH6-688" class="hover:text-indigo-600"><i class="fa-brands fa-github"></i></a>
-            <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME" class="hover:text-indigo-600"><i class="fa-brands fa-linkedin"></i></a>
-        </div>
-        <p class="text-slate-400 text-xs mt-8 italic">© 2025 ReelsDrop. For Portfolio & Educational Purposes Only.</p>
+        <p class="text-slate-400 text-xs mt-4 italic">© 2025 ReelsDrop. For Educational Purposes.</p>
     </footer>
 
     <script>
@@ -95,16 +97,13 @@
             const btnText = document.getElementById('btnText');
             const spinner = document.getElementById('spinner');
             const resultDiv = document.getElementById('result');
+            const tableBody = document.getElementById('formatTableBody');
 
-            if (!urlInput) {
-                alert("Please enter a valid link first!");
-                return;
-            }
+            if (!urlInput) return alert("Paste a link first!");
 
             spinner.classList.remove('hidden');
-            btnText.innerText = "Processing...";
+            btnText.innerText = "Analyzing...";
             btn.disabled = true;
-            btn.classList.add('opacity-80');
 
             try {
                 const response = await fetch('/download', {
@@ -114,21 +113,39 @@
                 });
                 const data = await response.json();
 
-                if (data.download_url) {
+                if (data.success) {
+                    // Update UI
+                    document.getElementById('videoThumb').src = data.thumbnail;
                     document.getElementById('videoTitle').innerText = data.title;
-                    document.getElementById('downloadLink').href = data.download_url;
+                    
+                    const fileName = data.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+
+                    tableBody.innerHTML = "";
+                    data.formats.forEach(f => {
+                        const row = `
+                            <tr class="border-b hover:bg-slate-50 transition-colors">
+                                <td class="py-4 font-bold text-slate-700">${f.quality} (${f.ext.toUpperCase()})</td>
+                                <td class="py-4 text-center">
+                                    <a href="${f.url}" download="${fileName}.${f.ext}" target="_blank"
+                                       class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-lg font-bold text-sm inline-flex items-center gap-2">
+                                        <i class="fa-solid fa-download"></i> SAVE
+                                    </a>
+                                </td>
+                            </tr>`;
+                        tableBody.innerHTML += row;
+                    });
+
                     resultDiv.classList.remove('hidden');
                     resultDiv.scrollIntoView({ behavior: 'smooth' });
                 } else {
-                    alert("Error: " + (data.error || "Could not fetch video"));
+                    alert("Error: " + data.error);
                 }
             } catch (err) {
-                alert("System error. Please try again later.");
+                alert("Connection failed.");
             } finally {
                 spinner.classList.add('hidden');
                 btnText.innerText = "Download Now";
                 btn.disabled = false;
-                btn.classList.remove('opacity-80');
             }
         }
     </script>

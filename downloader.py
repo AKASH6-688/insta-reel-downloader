@@ -1,23 +1,36 @@
 import yt_dlp
 
 def get_reel_link(url):
-    # These options tell yt-dlp to find the link without downloading the whole video
     ydl_opts = {
         'quiet': True,
         'no_warnings': True,
-        'format': 'best',
-        'http_headers': {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        }
     }
-    
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        try:
-            # extract_info gets the metadata (title, link, etc.)
+
+    try:
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            # Extract metadata without downloading the actual file
             info = ydl.extract_info(url, download=False)
+            
+            # Get captions/title or default to "instagram_video"
+            raw_title = info.get('title', 'instagram_video')
+            clean_title = (raw_title[:30] + '...') if len(raw_title) > 30 else raw_title
+            
+            # Extract video formats and sort by quality
+            formats = []
+            for f in info.get('formats', []):
+                # We only want formats that have both video and audio
+                if f.get('vcodec') != 'none' and f.get('acodec') != 'none':
+                    formats.append({
+                        'quality': f.get('format_note', 'HD'),
+                        'ext': f.get('ext', 'mp4'),
+                        'url': f.get('url')
+                    })
+
             return {
-                "download_url": info.get('url'),
-                "title": info.get('title', 'Instagram Video')
+                "success": True,
+                "title": clean_title,
+                "thumbnail": info.get('thumbnail'),
+                "formats": formats[::-1] # Show highest quality first
             }
-        except Exception as e:
-            return {"error": str(e)}
+    except Exception as e:
+        return {"success": False, "error": str(e)}
