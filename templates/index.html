@@ -3,52 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Downloader Pro</title>
+    <title>ReelsDrop - High-Speed Instagram Downloader</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body class="bg-slate-900 text-white min-h-screen flex items-center justify-center font-sans px-4">
+<body class="bg-slate-50 text-slate-800 font-sans">
 
-    <div class="max-w-2xl w-full bg-slate-800 p-8 rounded-2xl shadow-2xl border border-slate-700">
-        <h1 class="text-4xl font-extrabold text-center mb-2 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-            Reel Downloader
-        </h1>
-        <p class="text-slate-400 text-center mb-8">Paste the Instagram Reel link below to save it in HD</p>
-
-        <div class="space-y-4">
-            <input type="text" id="reelUrl" placeholder="https://www.instagram.com/reels/..." 
-                   class="w-full p-4 rounded-xl bg-slate-900 border border-slate-600 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-lg">
-            
-            <button onclick="getLink()" id="mainBtn" 
-                    class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-bold text-xl transition-all shadow-lg active:scale-95">
-                Generate Download Link
-            </button>
-        </div>
-
-        <div id="result" class="mt-8 pt-8 border-t border-slate-700 hidden animate-fade-in">
-            <div class="flex flex-col items-center">
-                <p id="videoTitle" class="text-center font-medium mb-4 text-slate-200"></p>
-                <a id="downloadLink" href="#" target="_blank" 
-                   class="bg-green-600 hover:bg-green-700 px-8 py-3 rounded-full font-bold shadow-lg flex items-center gap-2">
-                    <span>Download MP4</span>
-                </a>
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-3xl font-black text-indigo-600 flex items-center gap-2 tracking-tighter">
+                <i class="fa-solid fa-droplet"></i> REELSDROP
+            </div>
+            <div class="hidden md:flex gap-8 font-bold text-slate-600 uppercase text-xs tracking-widest">
+                <a href="#" class="hover:text-indigo-600 transition-colors">Reels</a>
+                <a href="#" class="hover:text-indigo-600 transition-colors">Video</a>
+                <a href="#" class="hover:text-indigo-600 transition-colors">Photo</a>
+                <a href="https://github.com/AKASH6-688" target="_blank" class="bg-indigo-600 text-white px-4 py-2 rounded-full hover:bg-indigo-700 transition-all">Github</a>
             </div>
         </div>
+    </nav>
+
+    <section class="bg-indigo-600 py-24 px-4 text-center text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg width="100%" height="100%"><pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="white"/></pattern><rect width="100%" height="100%" fill="url(#pattern)"/></svg>
+        </div>
+
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg">ReelsDrop</h1>
+        <p class="text-xl opacity-90 mb-10 max-w-2xl mx-auto">The premium way to save Instagram media in original quality instantly.</p>
+        
+        <div class="max-w-3xl mx-auto bg-white p-2 rounded-2xl flex flex-col md:flex-row items-center shadow-2xl">
+            <input type="text" id="reelUrl" placeholder="Paste Instagram link here..." 
+                   class="flex-1 bg-transparent border-none outline-none px-6 py-4 text-slate-900 text-lg w-full">
+            <button onclick="getLink()" id="mainBtn" 
+                    class="bg-indigo-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-indigo-700 transition-all w-full md:w-auto flex items-center justify-center gap-3">
+                <div id="spinner" class="hidden w-5 h-5 border-2 border-indigo-200 border-t-white rounded-full animate-spin"></div>
+                <span id="btnText">Download Now</span>
+            </button>
+        </div>
+    </section>
+
+    <div id="result" class="hidden max-w-2xl mx-auto my-12 bg-white p-8 rounded-3xl shadow-xl border-t-8 border-indigo-600 text-center animate-bounce-in">
+        <div class="text-indigo-600 text-5xl mb-4"><i class="fa-solid fa-circle-check"></i></div>
+        <h2 class="text-2xl font-bold mb-2">Video Found!</h2>
+        <p id="videoTitle" class="text-slate-500 mb-6 px-4 truncate"></p>
+        <a id="downloadLink" href="#" target="_blank" 
+           class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white px-12 py-4 rounded-2xl font-black text-lg transition-transform active:scale-95 shadow-lg">
+            <i class="fa-solid fa-file-arrow-down"></i> SAVE TO DEVICE
+        </a>
     </div>
+
+    <section class="max-w-6xl mx-auto py-24 px-4">
+        <div class="grid md:grid-cols-3 gap-12 text-center">
+            <div>
+                <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Ultra Fast</h3>
+                <p class="text-slate-500 leading-relaxed">Proprietary processing engine for immediate link generation.</p>
+            </div>
+            <div>
+                <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">HD Quality</h3>
+                <p class="text-slate-500 leading-relaxed">Download content in the highest possible resolution available.</p>
+            </div>
+            <div>
+                <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 text-2xl shadow-inner">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Safe to Use</h3>
+                <p class="text-slate-500 leading-relaxed">No account login required. Anonymous and secure downloads.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 text-center border-t border-slate-200">
+        <div class="text-2xl font-black text-indigo-600 mb-4 tracking-tighter">REELSDROP</div>
+        <p class="text-slate-600 font-medium">Developed by <span class="text-indigo-600">Muhammad Asdaq Akash</span></p>
+        <div class="flex justify-center gap-6 mt-6 text-slate-400 text-xl">
+            <a href="https://github.com/AKASH6-688" class="hover:text-indigo-600"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME" class="hover:text-indigo-600"><i class="fa-brands fa-linkedin"></i></a>
+        </div>
+        <p class="text-slate-400 text-xs mt-8 italic">© 2025 ReelsDrop. For Portfolio & Educational Purposes Only.</p>
+    </footer>
 
     <script>
         async function getLink() {
             const urlInput = document.getElementById('reelUrl').value;
             const btn = document.getElementById('mainBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('spinner');
             const resultDiv = document.getElementById('result');
 
             if (!urlInput) {
-                alert("Please paste a URL first!");
+                alert("Please enter a valid link first!");
                 return;
             }
 
-            // Change button state
-            btn.innerText = "Searching...";
+            spinner.classList.remove('hidden');
+            btnText.innerText = "Processing...";
             btn.disabled = true;
+            btn.classList.add('opacity-80');
 
             try {
                 const response = await fetch('/download', {
@@ -56,21 +112,23 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ url: urlInput })
                 });
-
                 const data = await response.json();
 
                 if (data.download_url) {
                     document.getElementById('videoTitle').innerText = data.title;
                     document.getElementById('downloadLink').href = data.download_url;
                     resultDiv.classList.remove('hidden');
+                    resultDiv.scrollIntoView({ behavior: 'smooth' });
                 } else {
-                    alert("Error: " + data.error);
+                    alert("Error: " + (data.error || "Could not fetch video"));
                 }
             } catch (err) {
-                alert("Something went wrong. Make sure your Flask server is running.");
+                alert("System error. Please try again later.");
             } finally {
-                btn.innerText = "Generate Download Link";
+                spinner.classList.add('hidden');
+                btnText.innerText = "Download Now";
                 btn.disabled = false;
+                btn.classList.remove('opacity-80');
             }
         }
     </script>
