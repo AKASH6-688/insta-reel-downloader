@@ -45,40 +45,34 @@
     </section>
 
     <div id="result" class="hidden max-w-5xl mx-auto my-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
-    <div class="flex flex-col lg:flex-row">
-        <div class="lg:w-1/3 bg-slate-100 flex items-center justify-center p-4 border-r border-slate-100">
-            <img id="videoThumb" src="" 
-                 class="rounded-xl shadow-md w-full max-h-[400px] object-contain bg-white" 
-                 alt="Video Preview"
-                 onerror="this.src='https://via.placeholder.com/400x600?text=Preview+Loading...'">
-        </div>
-        
-        <div class="lg:w-2/3 p-8">
-            <p id="videoTitle" class="text-xl font-bold mb-4 text-slate-700"></p>
-            
-            <div class="mb-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
-                <p class="text-xs font-black uppercase text-slate-400 mb-2 tracking-widest">Reel Caption</p>
-                <div class="max-h-32 overflow-y-auto">
-                    <p id="videoCaption" class="text-sm text-slate-600 italic"></p>
+        <div class="flex flex-col lg:flex-row">
+            <div class="lg:w-1/3 bg-slate-900 flex items-center justify-center p-4">
+                <img id="videoThumb" src="" class="rounded-xl shadow-lg w-full object-cover">
+            </div>
+            <div class="lg:w-2/3 p-8">
+                <p id="videoTitle" class="text-xl font-bold mb-4 text-slate-700"></p>
+                
+                <div class="mb-6 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <p class="text-xs font-black uppercase text-slate-400 mb-2 tracking-widest">Reel Caption</p>
+                    <p id="videoCaption" class="text-sm text-slate-600 mb-3 line-clamp-3 italic"></p>
+                    <button onclick="copyCaption()" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+                        <i class="fa-solid fa-copy"></i> <span id="copyBtnText">COPY CAPTION</span>
+                    </button>
                 </div>
-                <button onclick="copyCaption()" class="mt-3 text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-                    <i class="fa-solid fa-copy"></i> <span id="copyBtnText">COPY CAPTION</span>
-                </button>
-            </div>
 
-            <div class="flex border-b mb-6 bg-slate-100 p-1 rounded-xl">
-                <button onclick="showTab('video')" class="tab-btn active-tab flex-1 py-3 font-black text-sm uppercase rounded-lg" id="tab-video-btn">Video</button>
-                <button onclick="showTab('audio')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg text-slate-500" id="tab-audio-btn">Audio</button>
-                <button onclick="showTab('cover')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg text-slate-500" id="tab-cover-btn">Cover</button>
-            </div>
-            <div id="video-content" class="tab-content"><table class="w-full text-left"><tbody id="videoTable"></tbody></table></div>
-            <div id="audio-content" class="tab-content hidden"><table class="w-full text-left"><tbody id="audioTable"></tbody></table></div>
-            <div id="cover-content" class="tab-content hidden text-center py-10">
-                <a id="coverDownload" href="#" download="cover.jpg" target="_blank" class="bg-indigo-600 text-white px-12 py-4 rounded-2xl font-black text-lg shadow-lg">SAVE COVER JPG</a>
+                <div class="flex border-b mb-6 bg-slate-100 p-1 rounded-xl">
+                    <button onclick="showTab('video')" class="tab-btn active-tab flex-1 py-3 font-black text-sm uppercase rounded-lg" id="tab-video-btn">Video</button>
+                    <button onclick="showTab('audio')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg text-slate-500" id="tab-audio-btn">Audio</button>
+                    <button onclick="showTab('cover')" class="tab-btn flex-1 py-3 font-black text-sm uppercase rounded-lg text-slate-500" id="tab-cover-btn">Cover</button>
+                </div>
+                <div id="video-content" class="tab-content"><table class="w-full text-left"><tbody id="videoTable"></tbody></table></div>
+                <div id="audio-content" class="tab-content hidden"><table class="w-full text-left"><tbody id="audioTable"></tbody></table></div>
+                <div id="cover-content" class="tab-content hidden text-center py-10">
+                    <a id="coverDownload" href="#" download="cover.jpg" target="_blank" class="bg-indigo-600 text-white px-12 py-4 rounded-2xl font-black text-lg shadow-lg">SAVE COVER JPG</a>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
     <section id="how-to" class="max-w-6xl mx-auto py-20 px-4 text-center border-t border-slate-100">
         <h2 class="text-3xl font-black mb-12">How to Download Instagram Videos Online?</h2>
