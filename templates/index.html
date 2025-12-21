@@ -148,40 +148,71 @@
             });
         }
 
-        async function getLink() {
-            const urlInput = document.getElementById('reelUrl').value;
-            const btn = document.getElementById('mainBtn');
-            const spinner = document.getElementById('spinner');
-            if (!urlInput) return alert("Paste a link first!");
-            
-            spinner.classList.remove('hidden');
-            btn.disabled = true;
+    async function getLink() {
+    const urlInput = document.getElementById('reelUrl').value;
+    const btn = document.getElementById('mainBtn');
+    const spinner = document.getElementById('spinner');
+    const resultDiv = document.getElementById('result');
 
-            try {
-                const response = await fetch('/download', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url: urlInput })
-                });
-                const data = await response.json();
+    if (!urlInput) return alert("Paste a link first!");
+    
+    spinner.classList.remove('hidden');
+    btn.disabled = true;
 
-                if (data.success) {
-                    document.getElementById('videoThumb').src = data.thumbnail;
-                    document.getElementById('videoTitle').innerText = data.title;
-                    document.getElementById('videoCaption').innerText = data.caption;
-                    document.getElementById('coverDownload').href = data.thumbnail;
+    try {
+        const response = await fetch('/download', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: urlInput })
+        });
+        const data = await response.json();
 
-                    const fileName = data.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
-                    document.getElementById('videoTable').innerHTML = data.video.map(f => `<tr class="border-b"><td class="py-4 font-bold text-slate-600">${f.quality} (${f.ext})</td><td class="text-right py-4"><a href="${f.url}" download="${fileName}.${f.ext}" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>`).join('');
-                    document.getElementById('audioTable').innerHTML = data.audio.map(f => `<tr class="border-b"><td class="py-4 font-bold text-slate-600">${f.quality}kbps (MP3)</td><td class="text-right py-4"><a href="${f.url}" download="${fileName}.mp3" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">SAVE</a></td></tr>`).join('');
+        if (data.success) {
+            document.getElementById('videoThumb').src = data.thumbnail;
+            document.getElementById('videoTitle').innerText = data.title;
+            document.getElementById('videoCaption').innerText = data.caption;
 
-                    document.getElementById('result').classList.remove('hidden');
-                    document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
-                    showTab('video');
-                } else { alert("Error: " + data.error); }
-            } catch (err) { alert("System error. Check your server."); }
-            finally { spinner.classList.add('hidden'); btn.disabled = false; }
+            const fileName = data.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+
+            // Updated Video Table with 'DOWNLOAD' button
+            document.getElementById('videoTable').innerHTML = data.video.map(f => `
+                <tr class="border-b">
+                    <td class="py-4 font-bold text-slate-600">${f.quality} (${f.ext})</td>
+                    <td class="text-right py-4">
+                        <a href="${f.url}" download="${fileName}.${f.ext}" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold uppercase">DOWNLOAD</a>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Updated Audio Table with 'DOWNLOAD' button
+            document.getElementById('audioTable').innerHTML = data.audio.map(f => `
+                <tr class="border-b">
+                    <td class="py-4 font-bold text-slate-600">${f.quality}kbps (MP3)</td>
+                    <td class="text-right py-4">
+                        <a href="${f.url}" download="${fileName}.mp3" class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold uppercase">DOWNLOAD</a>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Updated Cover Tab with 'DOWNLOAD' button text
+            document.getElementById('coverDownload').innerText = "DOWNLOAD COVER JPG";
+            document.getElementById('coverDownload').href = data.thumbnail;
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+            showTab('video');
+        } else {
+            alert("Error: " + data.error);
         }
+    } catch (err) {
+        alert("System error. Check your server.");
+    } finally {
+        spinner.classList.add('hidden');
+        btn.disabled = false;
+    }
+}
+           
+           
     </script>
 </body>
 </html>
